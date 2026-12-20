@@ -456,4 +456,3 @@ Oclunex is licensed under the GNU General Public
 License v3.0 only (GPL-3.0-only).
 
 Use synthetic data in tests and examples.
-
