@@ -1,23 +1,28 @@
 [package]
 name = "oclunex"
-version = "0.5.0"
+version = "0.5.1"
 edition = "2024"
+authors = ["lnn882700-code"]
 license = "GPL-3.0-only"
+description = "A lightweight, modular Rust library for privacy-aware summaries, sensitive data screening and safe terminal output."
+repository = "https://github.com/rscluster/oclunex"
+readme = "README.md"
+keywords = ["privacy", "security", "redaction", "terminal", "diagnostics"]
+categories = ["development-tools", "command-line-utilities"]
 publish = false
-description = "Local privacy summaries for diagnostics, changes and metadata"
 
 [features]
-default = ["security","git","cli"]
+default = ["security", "git", "cli"]
 security = []
 git = []
-json = ["dep:serde","dep:serde_json"]
-developer = ["git","json"]
+json = ["dep:serde", "dep:serde_json"]
+developer = ["git", "json"]
 cli = []
-full = ["security","developer","cli"]
+full = ["security", "developer", "cli"]
 
 [dependencies]
-serde = {version = "1", features = ["derive"], optional = true}
-serde_json = {version = "1", optional = true}
+serde = { version = "1", features = ["derive"], optional = true }
+serde_json = { version = "1", optional = true }
 
 [[bin]]
 name = "oclunex"
@@ -31,4 +36,4 @@ strip = "debuginfo"
 [[bench]]
 name = "summaries"
 harness = false
-required-features = ["security","git"]
+required-features = ["security", "git"]
