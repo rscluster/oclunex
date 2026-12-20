@@ -1,5 +1,7 @@
 
-# oclunex
+<p align="center">
+  <img src="./oclunex-dark.svg" alt="Oclunex" width="240">
+</p>
 
 [![CI](https://github.com/rscluster/oclunex/actions/workflows/ci.yml/badge.svg)](https://github.com/rscluster/oclunex/actions/workflows/ci.yml)
 ![Rust](https://img.shields.io/badge/rust-2024-orange)
