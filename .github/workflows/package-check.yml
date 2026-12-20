@@ -1,0 +1,87 @@
+name: oclunex package verification
+
+on:
+  push:
+    branches:
+      - dev
+      - main
+  pull_request:
+    branches:
+      - dev
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: package-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  package:
+    name: verify rust package
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: install rust toolchain
+        run: |
+          rustup toolchain install 1.90.0 --profile minimal
+          rustup override set 1.90.0
+
+      - name: verify package metadata
+        run: |
+          cargo metadata --locked --no-deps --format-version 1
+
+      - name: verify minimal configuration
+        run: cargo check --locked --no-default-features
+
+      - name: verify all features
+        run: cargo check --locked --all-features
+
+      - name: run automated tests
+        run: cargo test --locked --all-features
+
+      - name: verify documentation
+        run: cargo doc --locked --no-deps --all-features
+
+      - name: inspect package contents
+        run: |
+          cargo package --locked --list
+
+      - name: build and verify package
+        run: cargo package --locked --all-features
+
+      - name: verify distribution files
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          archive=(target/package/oclunex-*.crate)
+          test "${#archive[@]}" -eq 1
+          test -f "${archive[0]}"
+
+          tar -tzf "${archive[0]}" > "$RUNNER_TEMP/package-files.txt"
+
+          for file in LICENSE NOTICE README.md SECURITY.md Cargo.toml src/lib.rs
+          do
+            grep -Fxq "$(basename "${archive[0]}" .crate)/$file" \
+              "$RUNNER_TEMP/package-files.txt" || {
+                echo "Missing required file: $file"
+                exit 1
+              }
+          done
+
+          echo "All required distribution files are present."
+
+      - name: generate package checksum
+        run: sha256sum target/package/oclunex-*.crate
+
+      - name: verification completed
+        run: echo "Oclunex package verification completed successfully."
