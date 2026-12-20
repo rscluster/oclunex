@@ -9,7 +9,7 @@ repository = "https://github.com/rscluster/oclunex"
 readme = "README.md"
 keywords = ["privacy", "security", "redaction", "terminal", "diagnostics"]
 categories = ["development-tools", "command-line-utilities"]
-publish = false
+publish = ["crates-io"]
 
 [features]
 default = ["security", "git", "cli"]
