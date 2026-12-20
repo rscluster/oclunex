@@ -3,7 +3,7 @@
 
 [![CI](https://github.com/lnn882700-code/oclunex/actions/workflows/ci.yml/badge.svg)](https://github.com/lnn882700-code/oclunex/actions/workflows/ci.yml)
 ![Rust](https://img.shields.io/badge/rust-2024-orange)
-![Version](https://img.shields.io/badge/version-0.5.0-blue)
+[![Version](https://img.shields.io/crates/v/oclunex.svg)](https://crates.io/crates/oclunex)
 [![License](https://img.shields.io/badge/license-GPL--3.0--only-blue)](LICENSE)
 [![Security](https://img.shields.io/badge/security-policy-green)](https://github.com/lnn882700-code/oclunex/security/policy)
 
