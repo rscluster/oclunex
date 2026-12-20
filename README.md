@@ -1,11 +1,11 @@
 
 # oclunex
 
-[![CI](https://github.com/lnn882700-code/oclunex/actions/workflows/ci.yml/badge.svg)](https://github.com/lnn882700-code/oclunex/actions/workflows/ci.yml)
+[![CI](https://github.com/rscluster/oclunex/actions/workflows/ci.yml/badge.svg)](https://github.com/rscluster/oclunex/actions/workflows/ci.yml)
 ![Rust](https://img.shields.io/badge/rust-2024-orange)
-![Version](https://img.shields.io/badge/version-0.5.0-blue)
+[![Version](https://img.shields.io/crates/v/oclunex.svg)](https://crates.io/crates/oclunex)
 [![License](https://img.shields.io/badge/license-GPL--3.0--only-blue)](LICENSE)
-[![Security](https://img.shields.io/badge/security-policy-green)](https://github.com/lnn882700-code/oclunex/security/policy)
+[![Security](https://img.shields.io/badge/security-policy-green)](https://github.com/rscluster/oclunex/security/policy)
 
 **Protect what matters. Reveal only what's necessary.**
 
@@ -137,28 +137,28 @@ Oclunex is currently available directly from this GitHub repository.
 
 ```toml
 [dependencies]
-oclunex = { git = "https://github.com/lnn882700-code/oclunex.git", default-features = false, features = ["security"] }
+oclunex = { git = "https://github.com/rscluster/oclunex.git", default-features = false, features = ["security"] }
 ```
 
 ### developer features
 
 ```toml
 [dependencies]
-oclunex = { git = "https://github.com/lnn882700-code/oclunex.git", default-features = false, features = ["developer"] }
+oclunex = { git = "https://github.com/rscluster/oclunex.git", default-features = false, features = ["developer"] }
 ```
 
 ### full library
 
 ```toml
 [dependencies]
-oclunex = { git = "https://github.com/lnn882700-code/oclunex.git", default-features = false, features = ["full"] }
+oclunex = { git = "https://github.com/rscluster/oclunex.git", default-features = false, features = ["full"] }
 ```
 
 ### core only
 
 ```toml
 [dependencies]
-oclunex = { git = "https://github.com/lnn882700-code/oclunex.git", default-features = false }
+oclunex = { git = "https://github.com/rscluster/oclunex.git", default-features = false }
 ```
 
 For reproducible builds, pin a reviewed commit using Cargo's
@@ -421,7 +421,7 @@ Oclunex does not guarantee complete anonymization or protection
 against every possible security threat.
 
 Potential vulnerabilities should be reported privately through
-the [security policy](https://github.com/lnn882700-code/oclunex/security/policy).
+the [security policy](https://github.com/rscluster/oclunex/security/policy).
 
 ## contributing
 
